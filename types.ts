@@ -1,3 +1,4 @@
+
 export type Department = 'agent' | 'finance' | 'crewing' | 'hr' | 'operations' | 'charter' | 'maintenance';
 
 export type NavSection = 'dashboard' | 'tasks' | 'calendar' | 'ai-assistant' | 'contacts' | 'reports' | 'settings';
@@ -58,4 +59,43 @@ export interface DepartmentConfig {
   hex: string;
   taskColumns: { id: string; title: string }[];
   icon: any;
+}
+
+// --- Onboard Specific Types ---
+
+export interface LogEntry {
+  id: string;
+  timestamp: string;
+  position: string;
+  entry: string;
+  author: string;
+  type: 'ROUTINE' | 'INCIDENT' | 'HANDOVER';
+  status: 'SYNCED' | 'PENDING';
+}
+
+export interface Alarm {
+  id: string;
+  severity: 'CRITICAL' | 'WARNING' | 'INFO';
+  system: string;
+  message: string;
+  time: string;
+  status: 'ACTIVE' | 'ACKNOWLEDGED' | 'RESOLVED';
+}
+
+export interface Permit {
+  id: string;
+  type: string;
+  location: string;
+  expiresAt: string;
+  status: 'ACTIVE' | 'EXPIRED';
+  holder: string;
+}
+
+export interface Incident {
+  id: string;
+  type: 'INCIDENT' | 'NEAR_MISS' | 'OBSERVATION';
+  description: string;
+  location: string;
+  time: string;
+  status: 'OPEN' | 'INVESTIGATING' | 'CLOSED';
 }

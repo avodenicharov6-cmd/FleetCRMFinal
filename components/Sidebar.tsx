@@ -5,18 +5,18 @@ import {
   LayoutDashboard, 
   CheckSquare, 
   Calendar, 
-  Bot, 
+  Terminal, // Changed from Bot
   Settings, 
   Users,
   FileText,
   ChevronDown,
   PieChart,
-  Briefcase,
   Anchor,
   DollarSign,
   Ship,
-  Wrench,
-  Activity
+  Briefcase,
+  Activity,
+  Wrench
 } from 'lucide-react';
 
 interface SidebarProps {
@@ -35,83 +35,70 @@ export const Sidebar: React.FC<SidebarProps> = ({
   isOpen 
 }) => {
   const [isDeptMenuOpen, setIsDeptMenuOpen] = useState(false);
-
   const deptConfig = DEPARTMENTS[currentDepartment] || DEPARTMENTS.agent;
 
-  // Map departments to icons
   const getDeptIcon = (deptId: string) => {
     switch (deptId) {
-      case 'agent': return <Anchor className="w-5 h-5" />;
-      case 'finance': return <DollarSign className="w-5 h-5" />;
-      case 'crewing': return <Ship className="w-5 h-5" />;
-      case 'hr': return <Briefcase className="w-5 h-5" />;
-      case 'operations': return <Activity className="w-5 h-5" />;
-      case 'charter': return <FileText className="w-5 h-5" />;
-      case 'maintenance': return <Wrench className="w-5 h-5" />;
-      default: return <Anchor className="w-5 h-5" />;
+      case 'agent': return <Anchor className="w-4 h-4" />;
+      case 'finance': return <DollarSign className="w-4 h-4" />;
+      case 'crewing': return <Ship className="w-4 h-4" />;
+      case 'hr': return <Briefcase className="w-4 h-4" />;
+      case 'operations': return <Activity className="w-4 h-4" />;
+      case 'charter': return <FileText className="w-4 h-4" />;
+      case 'maintenance': return <Wrench className="w-4 h-4" />;
+      default: return <Anchor className="w-4 h-4" />;
     }
   };
 
   const navItems = [
-    { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
-    { id: 'tasks', label: 'Tasks', icon: CheckSquare },
-    { id: 'calendar', label: 'Calendar', icon: Calendar },
-    { id: 'reports', label: 'Reports', icon: PieChart },
+    { id: 'dashboard', label: 'Overview', icon: LayoutDashboard },
+    { id: 'tasks', label: 'Workflows', icon: CheckSquare },
+    { id: 'calendar', label: 'Schedule', icon: Calendar },
+    { id: 'reports', label: 'Analytics', icon: PieChart },
   ];
 
   const secondaryItems = [
-    { 
-      id: 'contacts', 
-      label: 'Employees', 
-      icon: Users 
-    },
-    { id: 'ai-assistant', label: 'AI Assistant', icon: Bot },
+    { id: 'contacts', label: 'Directory', icon: Users },
+    { id: 'ai-assistant', label: 'Command Ctr', icon: Terminal },
   ];
-
-  const availableDepartments = Object.values(DEPARTMENTS);
 
   return (
     <aside 
       className={`
-        fixed inset-y-0 left-0 z-50 
+        fixed inset-y-4 left-4 z-50 
         w-64 
-        bg-white dark:bg-[#000000]
-        border-r border-gray-200 dark:border-white/10
+        bg-[#09090b]/90 backdrop-blur-xl
+        border border-white/10
+        shadow-2xl shadow-black/50
+        rounded-2xl
         transform transition-transform duration-300 ease-in-out
-        ${isOpen ? 'translate-x-0' : '-translate-x-full'}
-        lg:translate-x-0 lg:static
+        ${isOpen ? 'translate-x-0' : '-translate-x-[120%]'}
+        lg:translate-x-0 lg:static lg:h-[calc(100vh-2rem)] lg:my-4 lg:ml-4
         flex flex-col
       `}
     >
-      {/* Department Switcher Header */}
-      <div className="h-20 flex items-center px-4 border-b border-gray-100 dark:border-white/5 relative z-20">
+      {/* Department Selector */}
+      <div className="p-4 border-b border-white/5">
         <button 
           onClick={() => setIsDeptMenuOpen(!isDeptMenuOpen)}
-          className="w-full flex items-center justify-between p-2 rounded-lg hover:bg-gray-50 dark:hover:bg-white/5 transition-all group"
+          className="w-full flex items-center justify-between p-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/5 transition-all group"
         >
           <div className="flex items-center gap-3">
-            <div className={`
-              p-2 rounded-lg flex items-center justify-center transition-colors
-              ${currentDepartment === 'finance' ? 'bg-blue-50 text-blue-600 dark:bg-blue-900/20 dark:text-blue-400' : 
-                currentDepartment === 'crewing' ? 'bg-green-50 text-green-600 dark:bg-green-900/20 dark:text-green-400' : 
-                currentDepartment === 'hr' ? 'bg-purple-50 text-purple-600 dark:bg-purple-900/20 dark:text-purple-400' : 
-                'bg-gray-100 text-gray-600 dark:bg-white/10 dark:text-white'}
-            `}>
+            <div className="text-brand p-1 rounded border border-brand/20 bg-brand/5">
               {getDeptIcon(currentDepartment)}
             </div>
             <div className="text-left">
-              <span className="block text-xs text-gray-500 font-medium uppercase tracking-wider mb-0.5">Department</span>
-              <span className="block text-sm font-bold text-gray-900 dark:text-white truncate">{deptConfig.label}</span>
+              <span className="block text-[10px] font-mono text-zinc-500 uppercase tracking-wider">Module</span>
+              <span className="block text-sm font-medium text-white">{deptConfig.label}</span>
             </div>
           </div>
-          <ChevronDown className={`w-4 h-4 text-gray-400 transition-transform ${isDeptMenuOpen ? 'rotate-180' : ''}`} />
+          <ChevronDown className={`w-4 h-4 text-zinc-500 transition-transform ${isDeptMenuOpen ? 'rotate-180' : ''}`} />
         </button>
 
-        {/* Dropdown Menu */}
         {isDeptMenuOpen && (
-          <div className="absolute top-[85px] left-3 right-3 bg-white dark:bg-[#1C1C1E] border border-gray-200 dark:border-white/10 rounded-lg shadow-xl overflow-hidden py-1 z-50 animate-in fade-in zoom-in-95 duration-200 origin-top">
-             <div className="px-3 py-2 text-xs font-bold text-gray-400 uppercase tracking-widest">Switch To</div>
-             {availableDepartments.map(dept => (
+          <div className="absolute top-[80px] left-4 right-4 bg-[#18181b] border border-white/10 rounded-xl shadow-xl overflow-hidden py-1 z-50 animate-in fade-in zoom-in-95">
+             <div className="px-3 py-2 text-[10px] font-mono text-zinc-500 uppercase">Select Module</div>
+             {Object.values(DEPARTMENTS).map(dept => (
                <button
                  key={dept.id}
                  onClick={() => {
@@ -119,62 +106,66 @@ export const Sidebar: React.FC<SidebarProps> = ({
                    setIsDeptMenuOpen(false);
                  }}
                  className={`
-                   w-full flex items-center px-3 py-2 text-sm font-medium transition-colors
+                   w-full flex items-center px-3 py-2 text-sm font-medium transition-colors font-mono
                    ${currentDepartment === dept.id 
-                     ? 'bg-gray-50 dark:bg-white/10 text-gray-900 dark:text-white' 
-                     : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900 dark:text-gray-400 dark:hover:bg-white/5 dark:hover:text-gray-200'}
+                     ? 'text-brand bg-brand/5' 
+                     : 'text-zinc-400 hover:text-white hover:bg-white/5'}
                  `}
                >
-                 <span className="mr-3 opacity-70">{getDeptIcon(dept.id)}</span>
                  {dept.label}
-                 {currentDepartment === dept.id && <div className="ml-auto w-1.5 h-1.5 rounded-full bg-blue-600 dark:bg-white"></div>}
                </button>
              ))}
           </div>
         )}
       </div>
 
-      <div className="flex-1 overflow-y-auto py-6 px-3 space-y-6">
+      {/* Navigation */}
+      <div className="flex-1 overflow-y-auto py-6 px-4 space-y-8">
         <div>
-          <div className="mb-2 px-3 text-[10px] font-bold text-gray-400 dark:text-gray-600 uppercase tracking-widest">
-            Workspace
+          <div className="mb-3 px-2 text-[10px] font-mono text-zinc-500 uppercase tracking-widest flex items-center">
+            <span className="w-1 h-1 bg-zinc-600 rounded-full mr-2"></span>
+            Primary
           </div>
-          <nav className="space-y-0.5">
+          <nav className="space-y-1">
             {navItems.map((item) => (
               <button
                 key={item.id}
                 onClick={() => onNavigate(item.id as NavSection)}
                 className={`
-                  w-full flex items-center px-3 py-2.5 text-sm font-medium rounded-lg transition-colors
+                  w-full flex items-center px-3 py-2.5 text-sm font-medium rounded-lg transition-all group
                   ${activeSection === item.id 
-                    ? 'bg-gray-100 text-gray-900 dark:bg-white/10 dark:text-white' 
-                    : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900 dark:text-gray-400 dark:hover:bg-white/5 dark:hover:text-gray-200'}
+                    ? 'bg-brand/10 text-brand border border-brand/20' 
+                    : 'text-zinc-400 hover:text-white hover:bg-white/5 border border-transparent'}
                 `}
               >
-                <item.icon className={`mr-3 h-4 w-4 ${activeSection === item.id ? 'text-gray-900 dark:text-white' : 'text-gray-400 dark:text-gray-500'}`} />
+                <item.icon className={`mr-3 h-4 w-4 transition-colors ${activeSection === item.id ? 'text-brand' : 'text-zinc-500 group-hover:text-zinc-300'}`} />
                 {item.label}
+                {activeSection === item.id && (
+                  <div className="ml-auto w-1.5 h-1.5 bg-brand rounded-full shadow-[0_0_8px_rgba(0,229,153,0.5)]"></div>
+                )}
               </button>
             ))}
           </nav>
         </div>
 
         <div>
-          <div className="mb-2 px-3 text-[10px] font-bold text-gray-400 dark:text-gray-600 uppercase tracking-widest">
-            Management
+          <div className="mb-3 px-2 text-[10px] font-mono text-zinc-500 uppercase tracking-widest flex items-center">
+            <span className="w-1 h-1 bg-zinc-600 rounded-full mr-2"></span>
+            System
           </div>
-          <nav className="space-y-0.5">
+          <nav className="space-y-1">
             {secondaryItems.map((item) => (
               <button
                 key={item.id}
                 onClick={() => onNavigate(item.id as NavSection)}
                 className={`
-                   w-full flex items-center px-3 py-2.5 text-sm font-medium rounded-lg transition-colors
+                   w-full flex items-center px-3 py-2.5 text-sm font-medium rounded-lg transition-all group
                    ${activeSection === item.id 
-                     ? 'bg-gray-100 text-gray-900 dark:bg-white/10 dark:text-white' 
-                     : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900 dark:text-gray-400 dark:hover:bg-white/5 dark:hover:text-gray-200'}
+                     ? 'bg-brand/10 text-brand border border-brand/20' 
+                     : 'text-zinc-400 hover:text-white hover:bg-white/5 border border-transparent'}
                 `}
               >
-                <item.icon className={`mr-3 h-4 w-4 ${activeSection === item.id ? 'text-gray-900 dark:text-white' : 'text-gray-400 dark:text-gray-500'}`} />
+                <item.icon className={`mr-3 h-4 w-4 transition-colors ${activeSection === item.id ? 'text-brand' : 'text-zinc-500 group-hover:text-zinc-300'}`} />
                 {item.label}
               </button>
             ))}
@@ -182,18 +173,14 @@ export const Sidebar: React.FC<SidebarProps> = ({
         </div>
       </div>
 
-      <div className="p-3 border-t border-gray-100 dark:border-white/5">
+      {/* Footer */}
+      <div className="p-4 border-t border-white/5">
         <button 
           onClick={() => onNavigate('settings')}
-          className={`
-            flex items-center w-full px-3 py-2.5 text-sm font-medium rounded-lg transition-colors
-            ${activeSection === 'settings'
-              ? 'bg-gray-100 text-gray-900 dark:bg-white/10 dark:text-white'
-              : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900 dark:text-gray-400 dark:hover:bg-white/5 dark:hover:text-gray-200'}
-          `}
+          className="flex items-center w-full px-3 py-2.5 text-sm font-medium text-zinc-400 hover:text-white hover:bg-white/5 rounded-lg transition-colors"
         >
           <Settings className="mr-3 h-4 w-4" />
-          Settings
+          Config
         </button>
       </div>
     </aside>

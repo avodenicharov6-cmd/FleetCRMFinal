@@ -4,6 +4,11 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Onshore CRM</title>
+    <!-- Fonts: Inter for UI, JetBrains Mono for Data/Code -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
       tailwind.config = {
@@ -11,47 +16,85 @@
         theme: {
           extend: {
             colors: {
-              primary: '#000000',
-              accent: '#0071E3',
-              success: '#28A745',
-              warning: '#FFC107',
-              danger: '#DC3545',
+              background: '#0f172a', // Slate 950
+              surface: '#1e293b',    // Slate 800
+              border: '#334155',     // Slate 700
+              
+              // Professional Blue Theme
+              brand: {
+                DEFAULT: '#3B82F6', // Blue 500
+                dark: '#2563EB',    // Blue 600
+                glow: 'rgba(59, 130, 246, 0.15)',
+                dim: 'rgba(59, 130, 246, 0.05)'
+              },
+              
               glass: {
-                light: 'rgba(255, 255, 255, 0.7)',
-                dark: 'rgba(29, 29, 31, 0.7)',
+                light: 'rgba(255, 255, 255, 0.05)',
+                border: 'rgba(255, 255, 255, 0.1)',
+                heavy: 'rgba(15, 23, 42, 0.8)'
               }
             },
             fontFamily: {
-              sans: ['-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+              sans: ['Inter', 'sans-serif'],
+              mono: ['JetBrains Mono', 'monospace'],
             },
-            backdropBlur: {
-              xs: '2px',
+            backgroundImage: {
+              'grid-pattern': "linear-gradient(to right, #334155 1px, transparent 1px), linear-gradient(to bottom, #334155 1px, transparent 1px)",
+            },
+            animation: {
+              'spin-slow': 'spin 20s linear infinite',
+              'pulse-fast': 'pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+              'float': 'float 6s ease-in-out infinite',
+            },
+            keyframes: {
+              float: {
+                '0%, 100%': { transform: 'translateY(0)' },
+                '50%': { transform: 'translateY(-10px)' },
+              }
             }
           }
         }
       }
     </script>
     <style>
-      /* Custom scrollbar for glassmorphic feel */
+      body {
+        background-color: #0f172a;
+        color: #e2e8f0;
+        font-family: 'Inter', sans-serif;
+        overflow: hidden; /* App handles scrolling */
+      }
+      
+      /* Engineering Grid Background */
+      .bg-engineering-grid {
+        background-size: 40px 40px;
+        background-image: 
+          linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px);
+        mask-image: radial-gradient(circle at center, black 40%, transparent 100%);
+      }
+
+      /* Custom Scrollbar */
       ::-webkit-scrollbar {
-        width: 8px;
-        height: 8px;
+        width: 6px;
+        height: 6px;
       }
       ::-webkit-scrollbar-track {
         background: transparent;
       }
       ::-webkit-scrollbar-thumb {
-        background: rgba(156, 163, 175, 0.5);
-        border-radius: 4px;
+        background: #475569;
+        border-radius: 3px;
       }
       ::-webkit-scrollbar-thumb:hover {
-        background: rgba(107, 114, 128, 0.8);
+        background: #3B82F6;
       }
-      body {
-        background-color: #F5F5F7; /* Light mode bg */
+
+      /* 3D Transform Utilities */
+      .preserve-3d {
+        transform-style: preserve-3d;
       }
-      .dark body {
-        background-color: #000000; /* Dark mode bg */
+      .backface-hidden {
+        backface-visibility: hidden;
       }
     </style>
   <script type="importmap">

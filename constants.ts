@@ -1,4 +1,5 @@
-import { Task, CalendarEvent, KPIMetric, DepartmentConfig, Employee } from './types';
+
+import { Task, CalendarEvent, KPIMetric, DepartmentConfig, Employee, LogEntry, Alarm, Permit, Incident } from './types';
 import { Anchor, DollarSign, Ship, Briefcase } from 'lucide-react';
 
 export const DEPARTMENTS: Record<string, DepartmentConfig> = {
@@ -274,3 +275,23 @@ export const DASHBOARD_DATA = {
     ]
   }
 };
+
+// --- Onboard Specific Mocks ---
+
+export const MOCK_ALARMS: Alarm[] = [
+  { id: 'a1', severity: 'CRITICAL', system: 'Main Engine 1', message: 'High Coolant Temp', time: '09:42', status: 'ACTIVE' },
+  { id: 'a2', severity: 'WARNING', system: 'Generator 2', message: 'Fuel Pressure Low', time: '08:15', status: 'ACTIVE' },
+];
+
+export const MOCK_PERMITS: Permit[] = [
+  { id: 'p1', type: 'Hot Work', location: 'Engine Room', expiresAt: '16:00', status: 'ACTIVE', holder: 'Chief Eng' },
+];
+
+export const MOCK_LOGS: LogEntry[] = [
+  { id: 'l1', timestamp: '08:00', position: '42°32\'N 006°12\'E', entry: 'Watch handover completed. Sea state calm.', author: 'OOW', type: 'HANDOVER', status: 'SYNCED' },
+  { id: 'l2', timestamp: '06:00', position: '42°30\'N 006°10\'E', entry: 'Morning rounds complete. No issues found.', author: 'Chief Eng', type: 'ROUTINE', status: 'SYNCED' },
+];
+
+export const MOCK_INCIDENTS: Incident[] = [
+  { id: 'i1', type: 'NEAR_MISS', description: 'Slippery deck on Port Side', location: 'Main Deck', time: 'Yesterday', status: 'OPEN' },
+];
